@@ -28,11 +28,34 @@ async function boot() {
 }
 function showLogin(msg = '') { $('#appView').hidden = true; $('#loginView').hidden = false; $('#lErr').textContent = msg; }
 
+let signUpMode = false;
+$('#lSwitch').onclick = () => {
+  signUpMode = !signUpMode;
+  $('#lTitle').textContent = signUpMode ? 'Create admin account' : 'Log in';
+  $('#lBtn').textContent = signUpMode ? 'Create account' : 'Log in';
+  $('#lSwitch').textContent = signUpMode ? 'Already have an account? Log in' : 'New admin? Create your account';
+  $('#lHelp').hidden = !signUpMode;
+  $('#lPass').autocomplete = signUpMode ? 'new-password' : 'current-password';
+  $('#lErr').textContent = ''; $('#lOk').textContent = '';
+};
+
 $('#lBtn').onclick = async () => {
-  $('#lErr').textContent = ''; $('#lBtn').disabled = true;
-  const { error } = await sb.auth.signInWithPassword({ email: $('#lEmail').value.trim(), password: $('#lPass').value });
+  $('#lErr').textContent = ''; $('#lOk').textContent = '';
+  const email = $('#lEmail').value.trim().toLowerCase(), password = $('#lPass').value;
+  if (!email || !password) return ($('#lErr').textContent = 'Enter your email and password.');
+  $('#lBtn').disabled = true;
+  if (signUpMode) {
+    if (password.length < 6) { $('#lBtn').disabled = false; return ($('#lErr').textContent = 'Password must be at least 6 characters.'); }
+    const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.href.split('#')[0] } });
+    $('#lBtn').disabled = false;
+    if (error) return ($('#lErr').textContent = error.message);
+    if (data.session) return boot();
+    $('#lSwitch').click(); $('#lOk').textContent = 'Account created. Check your email and tap the confirm link, then log in here.';
+    return;
+  }
+  const { error } = await sb.auth.signInWithPassword({ email, password });
   $('#lBtn').disabled = false;
-  if (error) return ($('#lErr').textContent = error.message);
+  if (error) return ($('#lErr').textContent = /confirm/i.test(error.message) ? 'Please confirm your email first (check your inbox), then log in.' : error.message);
   boot();
 };
 $('#lPass').addEventListener('keydown', (e) => e.key === 'Enter' && $('#lBtn').click());
@@ -55,8 +78,47 @@ async function loadAll() {
   ]);
   if (c.error || i.error || s.error) return toast('Could not load: ' + (c.error || i.error || s.error).message);
   cats = c.data; items = i.data; settings = Object.fromEntries(s.data.map((r) => [r.key, r.value]));
-  drawMenu(); drawSettings();
+  drawMenu(); drawSettings(); loadAdmins();
 }
+
+/* ---------------- Admins ---------------- */
+let myEmail = '';
+async function loadAdmins() {
+  const { data: { user } } = await sb.auth.getUser();
+  myEmail = (user?.email || '').toLowerCase();
+  const { data, error } = await sb.rpc('admin_list');
+  if (error) {
+    $('#adminList').innerHTML = `<p class="err">Admin list not set up yet. Run the update SQL in Supabase first.</p>`;
+    return;
+  }
+  $('#adminList').innerHTML = data.map((a) => `
+    <div class="adm">
+      <div class="t"><b>${esc(a.email)}${a.email === myEmail ? ' (you)' : ''}</b>
+        <span class="pill ${a.has_account ? 'y' : 'n'}">${a.has_account ? 'Active' : 'Waiting to create account'}</span>
+        ${a.last_sign_in ? `<small> · last login ${new Date(a.last_sign_in).toLocaleDateString('en-GB')}</small>` : ''}
+      </div>
+      ${a.email === myEmail ? '' : `<button class="ib" data-rm="${esc(a.email)}" style="color:var(--red)">Remove</button>`}
+    </div>`).join('');
+}
+$('#addAdmin').onclick = async () => {
+  const email = $('#newAdmin').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('Enter a valid email');
+  const { error } = await sb.from('admins').insert({ email });
+  if (error) return toast(/duplicate/i.test(error.message) ? 'Already an admin' : error.message);
+  $('#newAdmin').value = ''; toast('Admin added'); loadAdmins();
+};
+$('#adminList').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  if (!confirm(`Remove ${b.dataset.rm} as admin? They will no longer be able to edit the menu.`)) return;
+  const { error } = await sb.from('admins').delete().eq('email', b.dataset.rm);
+  if (error) return toast(error.message);
+  toast('Admin removed'); loadAdmins();
+});
+$('#shareAdmin').onclick = () => {
+  const link = location.href.split('#')[0].split('?')[0];
+  const msg = `You've been added as an admin for Echara's Place menu.\n\n1. Open: ${link}\n2. Tap "New admin? Create your account"\n3. Use the email I added for you and choose a password\n4. Confirm your email, then log in.`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+};
 
 function drawMenu() {
   const q = $('#search').value.trim().toLowerCase();

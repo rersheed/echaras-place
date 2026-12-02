@@ -20,13 +20,16 @@
 <!-- Login -->
 <section class="wrap pad" id="loginView" hidden>
   <div class="card">
-    <h2>Log in</h2>
+    <h2 id="lTitle">Log in</h2>
+    <p class="small" id="lHelp" hidden>Use the email an admin added for you. You'll get an email to confirm it, then come back and log in.</p>
     <label class="label" for="lEmail">Email</label>
     <input class="field" id="lEmail" type="email" autocomplete="username">
     <label class="label" for="lPass">Password</label>
     <input class="field" id="lPass" type="password" autocomplete="current-password">
     <div class="err" id="lErr"></div>
+    <div class="ok" id="lOk"></div>
     <button class="btn primary" id="lBtn" style="margin-top:14px">Log in</button>
+    <button class="btn ghost" id="lSwitch" style="margin-top:8px">New admin? Create your account</button>
   </div>
 </section>
 
@@ -47,6 +50,17 @@
 
   <div id="setTab" hidden>
     <div class="card" id="setForm"></div>
+    <div class="card" style="margin-top:14px">
+      <h2>Admins</h2>
+      <p class="small">People who can edit the menu. Add their email here, then send them the admin link. They tap <b>Create your account</b> using that same email.</p>
+      <div id="adminList"></div>
+      <label class="label" for="newAdmin">Add admin by email</label>
+      <div class="toolbar">
+        <input class="field" id="newAdmin" type="email" placeholder="name@example.com">
+        <button class="btn primary sm" id="addAdmin">Add</button>
+      </div>
+      <button class="btn ghost" id="shareAdmin">Share admin link on WhatsApp</button>
+    </div>
     <button class="btn ghost" id="logout" style="margin-top:14px">Log out</button>
   </div>
 </section>

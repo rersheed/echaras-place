@@ -40,3 +40,10 @@
 .check{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}
 .check input{width:20px;height:20px;accent-color:var(--green)}
 .small{font-size:12px;color:var(--muted);margin-top:4px}
+.ok{color:#1b7a3a;font-size:13px;margin-top:4px}
+.adm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.adm .t{flex:1;min-width:0}
+.adm .t b{display:block;font-size:14px;word-break:break-all}
+.adm .t small{color:var(--muted)}
+.pill{font-size:11px;border-radius:99px;padding:2px 8px;font-weight:700}
+.pill.y{background:#e1f5e7;color:#1b7a3a}.pill.n{background:#fff4d6;color:#8a6500}
