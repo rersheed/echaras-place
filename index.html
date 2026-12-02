@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Echara's Place — Menu</title>
+<meta name="description" content="Order from Echara's Place, KASU Kaduna. Good Food, Good Mood!">
+<meta name="theme-color" content="#0b3d1e">
+<meta property="og:title" content="Echara's Place — Menu">
+<meta property="og:description" content="Good Food, Good Mood! Order on WhatsApp.">
+<meta property="og:image" content="img/logo.jpg">
+<link rel="icon" href="img/logo-192.png">
+<link rel="apple-touch-icon" href="img/logo-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="img/logo.jpg" alt="Echara's Place logo">
+  <h1>ECHARA'S<span>Place</span></h1>
+  <p class="tag">Good Food, Good Mood! · The Echara Experience</p>
+  <span class="loc" id="loc">📍 KASU, Kaduna</span>
+</header>
+<div class="notice" id="notice" hidden></div>
+<nav class="chips" id="chips"></nav>
+
+<main class="wrap" id="menu">
+  <div class="loading"><div class="spin"></div>Loading menu…</div>
+</main>
+
+<footer>
+  <b>Delicious Meals · Quality Service · Always Fresh</b><br>
+  <span id="phones">Call / WhatsApp: 0806 774 4116</span><br>
+  Come, Dine &amp; Enjoy the Echara Experience!
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <button id="openCart"><span><span class="count" id="cartCount">0</span>View order</span><span id="cartTotal">₦0</span></button>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Item sheet -->
+<section class="sheet" id="itemSheet" aria-modal="true" role="dialog">
+  <div class="grab"></div>
+  <div id="itemBody"></div>
+</section>
+
+<!-- Cart / checkout sheet -->
+<section class="sheet" id="cartSheet" aria-modal="true" role="dialog">
+  <div class="grab"></div>
+  <h3>Your order</h3>
+  <div id="cartLines"></div>
+
+  <label class="label">Pickup or delivery?</label>
+  <div class="seg" id="mode">
+    <button data-m="pickup" class="on">🏃 Pickup</button>
+    <button data-m="delivery">🛵 Delivery</button>
+  </div>
+
+  <label class="label" for="cName">Your name</label>
+  <input class="field" id="cName" autocomplete="name" placeholder="e.g. Aisha Bello">
+  <label class="label" for="cPhone">Phone number</label>
+  <input class="field" id="cPhone" type="tel" autocomplete="tel" placeholder="e.g. 0803 000 0000">
+  <div id="addrWrap" hidden>
+    <label class="label" for="cAddr">Delivery address</label>
+    <textarea class="field" id="cAddr" rows="2" placeholder="Hostel / office / street, landmark"></textarea>
+  </div>
+  <label class="label" for="cNote">Note (optional)</label>
+  <input class="field" id="cNote" placeholder="e.g. extra pepper, no onions">
+
+  <div style="margin-top:14px" id="sums"></div>
+
+  <div class="pay">
+    <div style="font-size:13px;opacity:.85">PAY BY TRANSFER</div>
+    <div class="acc" id="accNo">6559615074</div>
+    <div id="accName">ECHARA ENTERPRISES NIG LTD · OPAY</div>
+    <button id="copyAcc">Copy account number</button>
+  </div>
+
+  <div class="err" id="formErr"></div>
+  <button class="btn wa" id="sendWa">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>
+    Continue to WhatsApp
+  </button>
+  <p class="hint">Your order opens in WhatsApp. Send it, pay by transfer, then send your receipt in the same chat to confirm.</p>
+  <button class="btn ghost" id="closeCart">Add more items</button>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

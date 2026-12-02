@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin — Echara's Place</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3d1e">
+<link rel="icon" href="img/logo-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="abar">
+  <img src="img/logo-192.png" alt="">
+  <div><b>Echara's Place</b><small>Menu admin</small></div>
+  <a href="./" target="_blank" class="view">View menu ↗</a>
+</header>
+
+<!-- Login -->
+<section class="wrap pad" id="loginView" hidden>
+  <div class="card">
+    <h2>Log in</h2>
+    <label class="label" for="lEmail">Email</label>
+    <input class="field" id="lEmail" type="email" autocomplete="username">
+    <label class="label" for="lPass">Password</label>
+    <input class="field" id="lPass" type="password" autocomplete="current-password">
+    <div class="err" id="lErr"></div>
+    <button class="btn primary" id="lBtn" style="margin-top:14px">Log in</button>
+  </div>
+</section>
+
+<!-- App -->
+<section class="wrap pad" id="appView" hidden>
+  <div class="tabs">
+    <button data-t="menuTab" class="on">Menu</button>
+    <button data-t="setTab">Settings</button>
+  </div>
+
+  <div id="menuTab">
+    <div class="toolbar">
+      <input class="field" id="search" placeholder="Search items…">
+      <button class="btn primary sm" id="addCat">+ Section</button>
+    </div>
+    <div id="cats"></div>
+  </div>
+
+  <div id="setTab" hidden>
+    <div class="card" id="setForm"></div>
+    <button class="btn ghost" id="logout" style="margin-top:14px">Log out</button>
+  </div>
+</section>
+
+<div class="backdrop" id="backdrop"></div>
+<section class="sheet" id="editSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div id="editBody"></div>
+</section>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
