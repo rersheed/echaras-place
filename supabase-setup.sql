@@ -1,7 +1,7 @@
 -- =============================================================
 -- Echara's Place — menu database setup
 -- Paste ALL of this into Supabase → SQL Editor → New query → Run
--- Change ONLY the email on the line marked  <<< YOUR EMAIL
+-- First create your admin login in Authentication → Users → Add user.
 -- Safe to run again: it will not duplicate the menu.
 -- =============================================================
 
@@ -37,8 +37,10 @@ create table if not exists public.admins (
 );
 
 -- ---------- Who is allowed to edit the menu ----------
-insert into public.admins (email) values
-  ('youremail@example.com')            -- <<< YOUR EMAIL (the one you will log in with)
+-- Every login you created in Authentication → Users BEFORE running this becomes an admin.
+-- To add another admin later, run:  insert into public.admins values ('their@email.com');
+insert into public.admins (email)
+  select lower(email) from auth.users where email is not null
 on conflict do nothing;
 
 create or replace function public.is_admin()
